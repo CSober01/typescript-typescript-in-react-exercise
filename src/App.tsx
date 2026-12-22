@@ -1,16 +1,25 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { useState } from "react";
 import "./App.css";
 
+import Home from "./pages/Home";
+import UsersList from "./pages/UserList";
+
 function App() {
+  const [page, setPage] = useState<"home" | "users">("home");
+
   return (
-    <Router>
-      <Routes>
-        // TODO3: เพิ่ม Route ไป Home ตรงนี้
-        <Route path="/" element={} />
-        // TODO4: เพิ่ม Route ไป UsersList ตรงนี้
-        <Route path="/users" element={} />
-      </Routes>
-    </Router>
+    <>
+      {page === "home" ? (
+        <Home
+          name="Developer"
+          onNavigate={() => setPage("users")}
+        />
+      ) : (
+        <UsersList
+          onNavigate={() => setPage("home")}
+        />
+      )}
+    </>
   );
 }
 

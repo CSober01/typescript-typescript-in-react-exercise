@@ -1,16 +1,18 @@
-import { useNavigate } from "react-router-dom";
+type HomeProps = {
+  name: string;
+  onNavigate: () => void;
+};
 
-// TODO1: กำหนด Type สำหรับ prop 'name'
-
-const Home = ({ name }) => {
-  const navigate = useNavigate();
-
+const Home = ({ name, onNavigate }: HomeProps) => {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen">
-      <h1 className="text-3xl font-bold mb-6">Welcome, {name}!</h1>
+      <h1 className="text-3xl font-bold mb-6">
+        Welcome, {name}!
+      </h1>
+
       <button
-        onClick={() => navigate("/users")}
-        className="px-4 py-2 bg-blue-500  rounded hover:bg-blue-600 transition"
+        onClick={onNavigate}
+        className="px-4 py-2 bg-blue-500 rounded hover:bg-blue-600 transition"
       >
         Go to Users List
       </button>
